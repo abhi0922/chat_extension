@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Context Migrator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Chat Context Migrator</h1>
+    </header>
+
+    <div class="api-section">
+      <label for="apiKey">Groq API Key</label>
+      <div class="api-input-group">
+        <input 
+          type="password" 
+          id="apiKey" 
+          placeholder="Enter your Groq API key"
+          autocomplete="off"
+        >
+        <button id="saveApiKey" class="btn-secondary">Save</button>
+      </div>
+      <p class="hint">Get your API key at <a href="https://console.groq.com/keys" target="_blank">groq.com</a></p>
+    </div>
+
+    <div class="action-section">
+      <button id="migrateBtn" class="btn-primary" disabled>
+        <span class="btn-text">Continue in New Chat</span>
+        <span class="spinner hidden"></span>
+      </button>
+    </div>
+
+    <div class="status-section">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Idle</span>
+      </div>
+      <div class="status-details" id="statusDetails"></div>
+    </div>
+
+    <div class="error-message hidden" id="errorMessage"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

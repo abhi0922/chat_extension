@@ -1,5 +1,5 @@
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_MODEL = 'llama-3.1-8b-instant';
 
 export class GroqService {
   constructor() {
@@ -12,6 +12,12 @@ export class GroqService {
       throw new Error('Invalid API key format');
     }
 
+    const MAX_TOKENS = 2500;
+    let truncatedText = conversationText;
+    if (conversationText.length > MAX_TOKENS * 4) {
+      truncatedText = conversationText.slice(0, MAX_TOKENS * 4) + '\n\n[Note: Earlier conversation truncated due to length]';
+    }
+
     const messages = [
       {
         role: 'system',
@@ -19,7 +25,7 @@ export class GroqService {
       },
       {
         role: 'user',
-        content: conversationText
+        content: truncatedText
       }
     ];
 
@@ -36,7 +42,7 @@ export class GroqService {
       model: this.model,
       messages: messages,
       temperature: 0.3,
-      max_tokens: 4096,
+      max_tokens: 2048,
       top_p: 0.9,
       stream: false
     };
